@@ -1,0 +1,6 @@
+2026-10-16 extraction notes
+- Nov26 is no longer on the screen (expired/rolled off); not recorded. Dec26 (29.892) shown as greyed row, no trades; Bal Month (Dec) 29.900.
+- May29 and Jun29 both read 11.174 (identical on screen); legible, no prior-day analogue of equality (10-14: 10.943/10.945). Recorded as displayed.
+- Apr30 row highlighted blue on screen; value 10.170 legible.
+- Partially clipped row below Dec30 (screenshot_01) and below Oct33 (screenshot_02) ignored; Jan31 starts screenshot_02, so no gap.
+- 2026-10-15 has no folder; prior comparison date is 2026-10-14.

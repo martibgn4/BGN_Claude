@@ -60,9 +60,9 @@ data/raw/jkm_settlements/
 3. Extract only two columns: **Strip** and **Settlement**. Ignore Bid/Offer/Last/Change/OI.
 4. Preserve the strip label exactly as shown (e.g. `Bal Month (Jul)`, `Aug26`). Do not normalise here — the merge script handles ISO parsing.
 5. Write `settlements.csv` in that same folder with the schema `strip_label, settlement, source_screenshot`. One row per strip. `source_screenshot` is the originating PNG filename.
-6. Run `python scripts/merge_jkm_daily.py data/raw/jkm_settlements/<date>/settlements.csv`. The merge replaces any existing rows for that date in the master, so re-runs are idempotent.
+6. Run `python scripts/merge_jkm_daily.py data/raw/jkm_settlements/<date>/settlements.csv`. The merge replaces any existing rows for that date in the master, so re-runs are idempotent. On success the script also copies `master.csv` to the shared team folder `...\LNG Team - 01. Miscellaneous\19. Market prices\` (override with `$JKM_MASTER_COPY_DIR`; never pass `--no-copy` unless the user asks). If it exits with code 3 the local merge succeeded but the copy failed (path unreachable, or the file is open in Excel) — surface the error to the user, don't retry blindly.
 7. Run `python scripts/sync_jkm_xlsx.py` to regenerate the consolidated Excel workbook from the updated master. The script writes to `$JKM_XLSX_OUT` if that env var is set (typically a OneDrive / SharePoint / network path), else to local `data/reports/JKM_settlements.xlsx`. If the write fails (shared path unreachable, or workbook open in Excel), surface the error to the user — don't retry blindly.
-8. Report to the user: row count, settlement_date, range of strips covered, any cells you flagged as unclear in `extraction_notes.txt`, and where the workbook was written.
+8. Report to the user: row count, settlement_date, range of strips covered, any cells you flagged as unclear in `extraction_notes.txt`, where the workbook was written, and where master.csv was copied.
 
 **Cells that frequently misread** — be careful with these and double-check by cross-referencing nearby values for monotonic-ish curve shape:
 - Trailing `5` vs `S` (the "S" suffix marker on settled prints in some broker screens).

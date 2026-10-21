@@ -9,12 +9,23 @@ The daily CSV must have the schema (header row):
 The merge is idempotent on the settlement_date axis: re-running for the same date
 REPLACES the prior rows for that date in the master, rather than duplicating them.
 The settlement_date is inferred from the parent folder name (must be YYYY-MM-DD).
+
+After every successful merge the master is also copied to the shared team folder
+(DEFAULT_MASTER_COPY_DIR, overridable via the JKM_MASTER_COPY_DIR env var or
+--copy-dir; pass --no-copy to skip). A failed copy exits with code 3 — the local
+master is already written at that point.
 """
 import argparse
 import csv
+import os
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
+
+
+DEFAULT_MASTER_COPY_DIR = (r"C:\Users\marti.fernandezreal\BAYEGAN DIS TIC. A.S"
+                           r"\LNG Team - 01. Miscellaneous\19. Market prices")
 
 
 MONTH_CODES = {
@@ -101,6 +112,10 @@ def main() -> int:
     ap.add_argument("daily_csv", help="Path to daily settlements.csv (parent folder name = YYYY-MM-DD)")
     ap.add_argument("--master", default="data/raw/jkm_settlements/master.csv",
                     help="Master file path (relative to repo root or absolute).")
+    ap.add_argument("--copy-dir", default=None,
+                    help="Folder to copy master.csv into after merging. Defaults to "
+                         "JKM_MASTER_COPY_DIR env var, else the shared '19. Market prices' folder.")
+    ap.add_argument("--no-copy", action="store_true", help="Skip copying master.csv to the shared folder.")
     args = ap.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
@@ -147,6 +162,18 @@ def main() -> int:
 
     print(f"OK  date={settlement_date}  rows_added={len(new_rows)}  rows_replaced={replaced_count}  "
           f"master_total={len(kept) + len(new_rows)}  ->  {master_path}")
+
+    if args.no_copy:
+        return 0
+    copy_dir = Path(args.copy_dir or os.environ.get("JKM_MASTER_COPY_DIR") or DEFAULT_MASTER_COPY_DIR)
+    try:
+        if not copy_dir.is_dir():
+            raise FileNotFoundError(f"folder not found: {copy_dir}")
+        dest = shutil.copy2(master_path, copy_dir / master_path.name)
+    except OSError as e:
+        print(f"ERROR: master merged locally but copy to shared folder failed: {e}", file=sys.stderr)
+        return 3
+    print(f"COPY  master.csv  ->  {dest}")
     return 0
 
 
