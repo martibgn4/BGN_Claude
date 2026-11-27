@@ -1,0 +1,6 @@
+2026-11-05 extraction notes
+- 84 rows, all cells legible; no unclear cells flagged.
+- Jan31 row partly cut off at bottom of screenshot_01; value taken from screenshot_02 (10.316).
+- Dec26 (31.557) recorded as displayed; desk-confirmed expired, no day-on-day check. Bal Month (Dec) is the prompt.
+- Last/Change on Jan27 row ignored (Change = Last - Settlement).
+- Soft observations (not flagged): Jul30 9.310 and Aug31 8.699 are seasonal dips, deeper than 11-04 but consistent in shape.

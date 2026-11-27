@@ -1,0 +1,6 @@
+2026-10-30 extraction notes
+- Source files are misspelled (screnshot_01.png / screnshot_02.png); used as-is.
+- No unclear cells. 84 rows; labels identical to 2026-10-29.
+- Dec30 (10.858) is at the clipped bottom edge of screenshot_01 but digits legible; consistent with Nov30 10.692 / Jan31 10.860.
+- Whole curve up day-on-day (front +1 to +2 USD/MMBtu); shape intact, no flags.
+- Informational: Bal Month (Dec) - Dec26 gap widened to 1.748 from 0.681 (Dec26 +0.984 vs Bal +2.051). Dec26 treated as live front future; not flagged.

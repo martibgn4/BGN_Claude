@@ -1,0 +1,4 @@
+2026-10-26: 84 rows extracted (51 from screenshot_01, 33 from screenshot_02). No illegible cells. No cells flagged.
+Dec26 is the front future, still trading (not expired); no expiry rule applied.
+Jan32 10.676 is a seasonal step up vs Dec31 9.852, same shape as 10-23 (10.371 vs 9.855); not flagged.
+screenshot_01 last row (Jan31, cropped) taken from screenshot_02.

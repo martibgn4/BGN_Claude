@@ -1,0 +1,1 @@
+2026-11-26: 83 rows, same strip set as 2026-11-25. No illegible cells. Source files are named screnshot_01.png / screnshot_02.png (typo kept). Jan31 row partially clipped at bottom of screenshot 1; value taken from screenshot 2. Jul30 8.666, Aug31 8.602 sit slightly below neighbours (expected).

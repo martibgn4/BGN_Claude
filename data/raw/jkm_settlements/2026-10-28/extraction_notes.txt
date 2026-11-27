@@ -1,0 +1,3 @@
+2026-10-28: 84 rows, labels identical to 2026-10-27. No illegible cells.
+Note: Bal Month (Dec) row shows Last 32.405 / Change -1.214 but Settlement column 33.619; Settlement column used as per procedure.
+Screenshot_01 bottom edge cuts a partial row after Dec30 (covered by screenshot_02 starting Jan31); screenshot_02 has a clipped partial row below Oct33 (ignored).

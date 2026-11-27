@@ -1,0 +1,6 @@
+2026-10-23 extraction notes
+- May27 = 22.750 (read from screenshot_01). Looks odd: below Jun27 (23.998) and below prior-day-relative move (-0.853 vs 22-Oct 23.603 while neighbours Apr27 +0.876, Jun27 +0.716). Possible misread (e.g. 23.750?). Awaiting desk confirmation; value recorded as displayed.
+- Dec26 is the front future, still trading (moved with Bal Month (Dec)); expired-front rule not applicable.
+- Oct31 = 9.539 read clearly; Jun30 row highlighted blue in screen (selection only), value 10.098.
+
+RESOLVED 2026-10-26: user confirmed May27 = 22.750 is the published settlement. Keep as recorded.
